@@ -685,6 +685,16 @@
       ]
     },
     {
+      "hash": "e98d193ee16860c3d9573c5f16c2b375bf45ae8e46f2511f1df86438e6b7c5af",
+      "bytes": 9301,
+      "labels": [
+        {
+          "name": "briefing-summary",
+          "version": 2
+        }
+      ]
+    },
+    {
       "hash": "ea8a4844852b50a7ca9282bbaabeb65cfe1cc07990fef967c5612a111e900f31",
       "bytes": 7723,
       "labels": [

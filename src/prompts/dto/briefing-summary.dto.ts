@@ -94,7 +94,7 @@ export class BriefingSummaryDto {
 
   @ApiProperty({
     description:
-      "How many of the user's top-ranked bills have an actionability axis score >= 0.5 — i.e. an upcoming hearing, vote, or comment window within ~30 days. Drives the urgency beat in the paragraph. Same cap as `billCount` since this is a subset.",
+      "How many of the user's top-ranked bills have an actionability axis score >= 0.5 — i.e. legislative action in the last 60 days, or an action scheduled (the scorer measures recency of the last action, not an open window). Drives the urgency beat in the paragraph. Same cap as `billCount` since this is a subset.",
   })
   @IsInt()
   @Min(0)

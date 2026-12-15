@@ -12,6 +12,15 @@ reconstructed.
 
 ## [Unreleased]
 
+### Changed
+
+- **`briefing-summary` v2**: the urgent-bill count and the `actionability`
+  axis are described as what the platform measures: legislative action in
+  the last 60 days, or an action scheduled. v1 described them as a vote,
+  hearing or comment window opening in the next 30 days, which nothing
+  checks, and the model repeated it. The examples that modelled the claim
+  are rewritten, and the claim is now forbidden (opuspopuli#1452).
+
 ## [0.5.0] - 2026-11-08
 
 The templates `opuspopuli` v2.0.0 calls. **Deploy this release before that

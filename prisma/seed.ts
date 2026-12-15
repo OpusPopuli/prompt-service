@@ -2984,6 +2984,9 @@ Self-check before output:
   {
     name: 'briefing-summary',
     category: 'briefing_summary',
+    version: 2,
+    changeNote:
+      'v2 (opuspopuli#1452). v1 told the model that URGENT_BILL_COUNT counts bills "with a vote / comment window in the next ~30 days", and that the actionability axis means "a vote / comment window the user can act on soon". Neither is what the platform measures. The count is bills whose actionability score is at least 0.5, and the scorer derives that score from the bill\'s LAST action date alone: 1.0 for a last action within 30 days or an action scheduled ahead, 0.5 for 30 to 60 days ago, 0 beyond. It is recency of legislative activity, a stand-in until opuspopuli#753 provides real hearing and comment-window dates. Under v1 the model repeated the false framing faithfully, and every paragraph with a non-zero count told the reader of windows opening in the next 30 days that nobody had checked. v2 states what the count is, redefines the actionability axis to match, rewrites the three examples that modelled the false claim, and forbids describing either as an upcoming vote, hearing or comment window. The "Why this" label and the greeting template in opuspopuli were corrected in the same change, so the paragraph and the page around it say the same thing.',
     description:
       'A short 2-3 sentence opening paragraph (30-60 words) for the user\'s /me/briefing page — the warm narrative companion to the deterministic Phase 1 template that the frontend always renders as fallback. MUST be descriptive ("here is what is open and what is moving"), NEVER persuasive ("you should read"). Consumed by opuspopuli#849 Phase 2 with an additional opuspopuli-side validator that scans the LLM output for the same forbidden vocab and silently falls back to the Phase 1 template on any match.',
     variables: [
@@ -3009,11 +3012,11 @@ Output language: {{LANGUAGE}} (write the paragraph entirely in this language)
 Representatives on the briefing: {{REP_COUNT}}
 Committees on the briefing: {{COMMITTEE_COUNT}}
 Propositions on the briefing: {{PROPOSITION_COUNT}}
-Bills with a vote / comment window in the next ~30 days: {{URGENT_BILL_COUNT}}
+Bills with legislative action in the last 60 days, or with an action scheduled: {{URGENT_BILL_COUNT}}
 Top-ranked bill's strongest scoring axis: {{TOP_BILL_TOP_AXIS}}
   - directMaterial: the top bill affects the user's money, rights, health, or services
   - valuesAlignment: the top bill aligns with topics the user said they care about
-  - actionability: the top bill has a vote / comment window the user can act on soon
+  - actionability: the top bill had legislative action recently (in the last 60 days) or has an action scheduled
   - none: no bills on the briefing
 
 ═══════════════════════════════════════════════════════════════
@@ -3032,15 +3035,16 @@ You MUST NOT:
 - Predict or describe the user's opinion on any bill, rep, committee, or proposition.
 - Use evaluative adjectives about specific legislation (progressive, conservative, controversial, modest, sweeping, radical).
 - Invent counts, dates, names, or facts not present in the metadata above.
+- Describe the bills counted in {{URGENT_BILL_COUNT}}, or an "actionability" top bill, as having an upcoming vote, hearing, or comment window, or a deadline. The metadata says only that they had recent legislative action or have an action scheduled; it does not say a window is open.
 - Reference specific named private individuals.
 - Claim the platform watches what the user does ("we know you", "we noticed you"). The paragraph is read-only narrative; no behavioral surveillance.
 
 You MUST:
 - Produce exactly ONE paragraph, 2-3 sentences total, 30 to 60 words inclusive (count words).
 - Write in the output language indicated by {{LANGUAGE}} ({{LANGUAGE_CODE}}).
-- Describe what is on the briefing in plain language — name the categories, name the urgency tier when {{URGENT_BILL_COUNT}} > 0, ground the paragraph in the concrete civic levers (hearings, comment windows, votes).
+- Describe what is on the briefing in plain language — name the categories, and when {{URGENT_BILL_COUNT}} > 0, say how many bills had legislative action in the last 60 days or have an action scheduled, using exactly that framing.
 - Use the user's first name no more than once. When no name is provided, use the address word "neighbor" in English; in Spanish, drop the address word entirely.
-- Stay descriptive of capability ("you can comment", "you can call") — capability is not the same as obligation. The user has standing; we surface, never push.
+- Stay descriptive of capability ("you can call", "you can read") — capability is not the same as obligation. The user has standing; we surface, never push.
 
 If the counts are all zero AND {{TOP_BILL_TOP_AXIS}} is "none", you cannot produce a useful paragraph — return { "skip": true, "reason": "<one sentence>" } instead.
 
@@ -3069,17 +3073,17 @@ EXAMPLES
 
 Good paragraph (EN, named user, urgent bills, directMaterial top axis):
 {
-  "paragraph": "Welcome back, Rodney. The briefing below holds 5 bills, 7 representatives, 5 committees, and 1 proposition matched to your signals — 3 of the bills have a hearing, vote, or comment window opening within the next 30 days, and the highest-ranked one touches money and services directly."
+  "paragraph": "Welcome back, Rodney. The briefing below holds 5 bills, 7 representatives, 5 committees, and 1 proposition matched to your signals — 3 of the bills had legislative action in the last 60 days or have an action scheduled, and the highest-ranked one touches money and services directly."
 }
 
 Good paragraph (EN, no name, no urgency, valuesAlignment top axis):
 {
-  "paragraph": "Welcome back, neighbor. Below are 4 bills, 3 representatives, 2 committees, and 1 proposition that overlap with the topics you said you care about. Nothing on the list has a 30-day action window right now — the field looks quiet this week."
+  "paragraph": "Welcome back, neighbor. Below are 4 bills, 3 representatives, 2 committees, and 1 proposition that overlap with the topics you said you care about. None of the bills has had legislative action in the last 60 days."
 }
 
 Good paragraph (ES, named user, urgent bills, actionability top axis):
 {
-  "paragraph": "Bienvenido, Rodney. A continuación verás 3 proyectos de ley, 5 representantes, 2 comités y 1 proposición conectados con las señales que compartiste. 2 de los proyectos tienen una votación o ventana de comentarios abierta en los próximos 30 días."
+  "paragraph": "Bienvenido, Rodney. A continuación verás 3 proyectos de ley, 5 representantes, 2 comités y 1 proposición conectados con las señales que compartiste. 2 de los proyectos tuvieron actividad legislativa en los últimos 60 días o tienen una acción programada."
 }
 
 Good skip (all counts zero):
