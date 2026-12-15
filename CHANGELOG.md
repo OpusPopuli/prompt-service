@@ -12,6 +12,23 @@ reconstructed.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+Every prompt text is now public and verifiable by its hash, and the
+briefing's opening paragraph stops describing an urgency nothing measures.
+**Deploy this release before opuspopuli `frontend-v1.17.0`**, with or before
+opuspopuli `v2.4.0`. The boot seed records `briefing-summary` v2 by itself.
+
+### Added
+
+- **The prompt attestation record** (`attestation/`): every template text
+  ever seeded on `main`, each in a file named by its own sha256, with a
+  manifest of names and versions. Every prompt hash stored by UAT and
+  production resolves to its text. CI fails a change that removes or
+  relabels a published text, or edits a template without a version bump
+  ([#128](https://github.com/OpusPopuli/prompt-service/pull/128);
+  opuspopuli#1450).
+
 ### Changed
 
 - **`briefing-summary` v2**: the urgent-bill count and the `actionability`
@@ -19,7 +36,22 @@ reconstructed.
   the last 60 days, or an action scheduled. v1 described them as a vote,
   hearing or comment window opening in the next 30 days, which nothing
   checks, and the model repeated it. The examples that modelled the claim
-  are rewritten, and the claim is now forbidden (opuspopuli#1452).
+  are rewritten, and the claim is now forbidden
+  ([#130](https://github.com/OpusPopuli/prompt-service/pull/130);
+  opuspopuli#1452).
+- **License: AGPL-3.0**, matching opuspopuli and opuspopuli-regions. The
+  repository was public but declared `UNLICENSED`, which granted readers no
+  rights to the prompts it publishes
+  ([#128](https://github.com/OpusPopuli/prompt-service/pull/128)).
+- README, SECURITY.md and CLAUDE.md no longer describe the prompts as
+  proprietary (opuspopuli#1143)
+  ([#128](https://github.com/OpusPopuli/prompt-service/pull/128)).
+
+### Security
+
+- `effect` raised to `^3.22.1` (3.22.6) past GHSA-7589-6fvf-x4pw, a high
+  ReDoS reached through prisma
+  ([#130](https://github.com/OpusPopuli/prompt-service/pull/130)).
 
 ## [0.5.0] - 2026-11-08
 
