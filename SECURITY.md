@@ -14,7 +14,7 @@ Opus Populi publishes its prompt text ([opuspopuli#1143](https://github.com/Opus
 
 - **Published**: Every template seeded from this repository's `main` branch is in [`attestation/`](attestation/README.md), byte for byte, named by its sha256. Every AI output records that hash, so a reader can find the exact prompt behind it and recompute the hash. The test suite verifies the record is complete and untampered; CI rejects a pull request that removes or relabels anything already published.
 - **Not yet covered**: Text created through the admin API, and experiment variants, are served without passing through `prisma/seed.ts`, so their hashes are not in the record. An output made from one shows as "not in the public record" rather than resolving. Production served none as of 2026-11-17 (46 of 46 recorded versions published, no experiment variants). Enforcing this in the API is [#127](https://github.com/OpusPopuli/prompt-service/issues/127).
-- **Private**: Runtime state, not code — which node is in which experiment arm, per-region tuning values, and the API keys. The service itself requires authentication; the text it serves does not need to be secret.
+- **Private**: Runtime state, not code — which node is in which experiment arm, and the API keys. There is no per-region tuning; region facts arrive as request variables from the node. The service itself requires authentication; the text it serves does not need to be secret.
 
 ## Authentication & Authorization
 
