@@ -55,8 +55,9 @@ on texts recovered from history are as the seed file declared them; the hash is 
   Opus Populi's receipts ship (#1450), they will say "not in the public record" in that case
   rather than hide it. As of 2026-11-17, production had served no such text: all 46 versions it recorded are
   published here.
-- **Runtime state.** Which experiment arm a node is in, and per-region tuning values, live in the
-  deployed service's database, not in this repository.
+- **Runtime state.** Which experiment arm a node is in lives in the deployed service's database,
+  not in this repository. There is no per-region tuning to record: region facts reach a prompt as
+  variables the node sends with each request.
 
 ## For maintainers
 

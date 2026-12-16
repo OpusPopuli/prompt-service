@@ -2,7 +2,7 @@
 
 ## What this is
 
-NestJS microservice that serves AI prompt templates to Opus Populi nodes. **This repo is public, and so is the prompt text** (decided in opuspopuli#1143, 2026-09-06): the civic prompts are published so every AI output can be traced to the exact prompt behind it. What is not public is runtime state, not code — live experiment assignments, per-region tuning values, API keys — which lives in the deployed service's database and Vault, never in this repo.
+NestJS microservice that serves AI prompt templates to Opus Populi nodes. **This repo is public, and so is the prompt text** (decided in opuspopuli#1143, 2026-09-06): the civic prompts are published so every AI output can be traced to the exact prompt behind it. What is not public is runtime state, not code — live experiment assignments and API keys — which lives in the deployed service's database and Vault, never in this repo.
 
 The public counterpart is `@opuspopuli/prompt-client` in the main `opuspopuli` monorepo. Nodes call the client; the client calls this service over HMAC-authenticated HTTP.
 
