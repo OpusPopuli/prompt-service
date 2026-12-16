@@ -12,6 +12,22 @@ reconstructed.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-15
+
+The release of 0.6.0's code. **0.6.0 published no image**, so deploy
+0.6.1 wherever the 0.6.0 notes say 0.6.0: with or before opuspopuli
+`v2.4.0`, and before `frontend-v1.17.0`. Nothing in the service changed.
+
+### Fixed
+
+- **The release image builds natively on arm64**
+  ([#132](https://github.com/OpusPopuli/prompt-service/pull/132)). The
+  build emulated arm64 under QEMU on an amd64 runner and also built an
+  amd64 image that no node runs. 0.5.0 took four and a half hours; 0.6.0
+  reached GitHub's six-hour job limit and was cancelled before it pushed,
+  signed or attested anything. The image is now `linux/arm64` only, built
+  on `ubuntu-24.04-arm`, as opuspopuli's has been since opuspopuli#1003.
+
 ## [0.6.0] - 2026-12-14
 
 Every prompt text is now public and verifiable by its hash, and the
