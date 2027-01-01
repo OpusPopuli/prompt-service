@@ -1,0 +1,6 @@
+- bio: Biography or "about" paragraph for the representative
+- contactInfo.phone: Phone number (Capitol or district office)
+- contactInfo.address: Office address (Capitol or district)
+- contactInfo.website: Official website URL
+- contactInfo.email: Email address
+- committees: Committee memberships and roles

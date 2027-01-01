@@ -1,0 +1,2 @@
+- minutes: Meeting minutes or notes
+- agendaItems: Agenda topics
