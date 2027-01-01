@@ -1,0 +1,2 @@
+- fullText: Full text of the bill or measure
+- summary: Brief description or summary

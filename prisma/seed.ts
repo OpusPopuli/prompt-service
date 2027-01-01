@@ -337,6 +337,85 @@ Respond with ONLY valid JSON, no markdown fences or explanation.
   },
 
   // ============================================
+  // DETAIL EXTRACTION PLAN (scraping pipeline, detail pages)
+  // ============================================
+  // Moved from opuspopuli's DetailCrawlerService (opuspopuli#1644), byte for
+  // byte: seed-detail-extraction-plan.spec.ts pins the composed prompt against
+  // the inline builder it replaces. For a source that declares no
+  // detailFields, the model reads one detail page and returns a CSS-selector
+  // plan, which is then applied to every detail page of that source.
+  {
+    name: 'detail-extraction-plan',
+    category: 'structural_analysis',
+    description:
+      'CSS-selector plan for a detail page: the model reads one detail page of a source with no declared detailFields and maps domain fields to selectors',
+    variables: ['DATA_TYPE', 'CONTENT_GOAL', 'FIELD_GUIDE', 'HTML'],
+    templateText: `You are a civic data extraction specialist. Given a detail page from a government website, create a CSS-selector extraction plan.
+
+## Source Data Type
+{{DATA_TYPE}}
+
+## Content Goal
+{{CONTENT_GOAL}}
+
+## Available Fields
+{{FIELD_GUIDE}}
+
+## HTML
+{{HTML}}
+
+## Instructions
+Return a JSON object mapping field names to CSS selectors. Each selector should target the specific element containing that field's content.
+
+For nested fields like contactInfo, use dot notation: "contactInfo.phone", "contactInfo.address", "contactInfo.website".
+
+Only include fields where the page actually contains that content. Prefer specific CSS classes/IDs over generic tag selectors.
+
+Respond with ONLY valid JSON, no explanation. Example:
+{"bio": ".member-bio", "contactInfo.phone": ".phone-number", "contactInfo.website": "a.website-link"}`,
+  },
+
+  {
+    name: 'detail-extraction-plan-fields-representatives',
+    category: 'structural_analysis',
+    description: 'Fields a representative detail page plan may map',
+    variables: [],
+    templateText: `- bio: Biography or "about" paragraph for the representative
+- contactInfo.phone: Phone number (Capitol or district office)
+- contactInfo.address: Office address (Capitol or district)
+- contactInfo.website: Official website URL
+- contactInfo.email: Email address
+- committees: Committee memberships and roles`,
+  },
+
+  {
+    name: 'detail-extraction-plan-fields-propositions',
+    category: 'structural_analysis',
+    description: 'Fields a proposition/ballot measure detail page plan may map',
+    variables: [],
+    templateText: `- fullText: Full text of the bill or measure
+- summary: Brief description or summary`,
+  },
+
+  {
+    name: 'detail-extraction-plan-fields-meetings',
+    category: 'structural_analysis',
+    description: 'Fields a meeting detail page plan may map',
+    variables: [],
+    templateText: `- minutes: Meeting minutes or notes
+- agendaItems: Agenda topics`,
+  },
+
+  {
+    name: 'detail-extraction-plan-fields-default',
+    category: 'structural_analysis',
+    description:
+      'Fields a detail page plan may map for a data type with no fields template of its own',
+    variables: [],
+    templateText: `- fullText: Main content of the page`,
+  },
+
+  // ============================================
   // DOCUMENT ANALYSIS (documents service)
   // ============================================
   {

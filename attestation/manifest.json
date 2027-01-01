@@ -151,6 +151,16 @@
       ]
     },
     {
+      "hash": "2a1fc0198d2c1898b571e629cfcb1ff95f2538c985304aeec29d6e1b0626a47a",
+      "bytes": 84,
+      "labels": [
+        {
+          "name": "detail-extraction-plan-fields-propositions",
+          "version": 1
+        }
+      ]
+    },
+    {
       "hash": "2bd8b5c4910b0afbadc87fadbc032ca430fadf52b5d6df701c1524c3cf84cb0c",
       "bytes": 59,
       "labels": [
@@ -176,6 +186,16 @@
       "labels": [
         {
           "name": "structural-analysis",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "hash": "32b93c7941d03f8f0acd13c884a9a55ae1497e43b3c295309eb5c216ddb943aa",
+      "bytes": 36,
+      "labels": [
+        {
+          "name": "detail-extraction-plan-fields-default",
           "version": 1
         }
       ]
@@ -331,6 +351,16 @@
       ]
     },
     {
+      "hash": "614d7dd4bfa5b93c3201c10c9be63f8ed256eb9da27c36e8f35dd51e748e9ff6",
+      "bytes": 308,
+      "labels": [
+        {
+          "name": "detail-extraction-plan-fields-representatives",
+          "version": 1
+        }
+      ]
+    },
+    {
       "hash": "654ca747c8d7e641d342da32cec847e04f0db4dae8c41186ffc891207986fbd3",
       "bytes": 529,
       "labels": [
@@ -446,6 +476,16 @@
       "labels": [
         {
           "name": "structural-schema-meetings",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "hash": "9aa99f4d0ef019e331074f71d716431bf51a327dba6630da536f2b8643ba43d3",
+      "bytes": 64,
+      "labels": [
+        {
+          "name": "detail-extraction-plan-fields-meetings",
           "version": 1
         }
       ]
@@ -764,6 +804,16 @@
       "labels": [
         {
           "name": "structural-schema-campaign_finance",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "hash": "fe4b9bf3e6aab9827c7ada2753dc96eba9063baf431a4d72259cb9447502793a",
+      "bytes": 819,
+      "labels": [
+        {
+          "name": "detail-extraction-plan",
           "version": 1
         }
       ]
