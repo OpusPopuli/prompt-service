@@ -9,12 +9,22 @@ import {
   Max,
   ValidateNested,
   ArrayMinSize,
+  MaxLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class ExperimentVariantDto {
-  @ApiProperty({ description: 'Variant name (e.g., "control", "variant_a")' })
+  /**
+   * Nodes record the variant on every output it shaped (opuspopuli#1649), in
+   * `variant_id VARCHAR(50)` columns. A longer name would fail each of those
+   * writes for as long as the experiment ran, so it is refused here.
+   */
+  @ApiProperty({
+    description: 'Variant name (e.g., "control", "variant_a")',
+    maxLength: 50,
+  })
   @IsString()
+  @MaxLength(50)
   name: string;
 
   @ApiProperty({
